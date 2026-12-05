@@ -1,4 +1,35 @@
 metrics:
   enabled: true
+
 ui:
+  banner: "Cluster 01 Policy Reporter"
   enabled: true
+  sources:
+    - name: kyverno
+      type: status
+  podLabels:
+    owner: "Jim-Bert_Amante"
+    team: "Upclass_Admin"
+
+podLabels:
+  owner: "Jim-Bert_Amante"
+  team: "Upclass_Admin"
+
+monitoring:
+  enabled: true
+
+  serviceMonitor:
+    enabled: true
+    additionalLabels:
+      release: prometheus-stack
+
+  grafana:
+    namespace: monitoring
+
+    dashboards:
+      enabled: true
+      label: grafana_dashboard
+      value: "1"
+
+    folder:
+      name: Policy Reporter
