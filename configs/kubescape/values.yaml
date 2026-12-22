@@ -1,0 +1,94 @@
+clusterName: pe-use1-gs1-dev-eks01
+
+alertCRD:
+  installDefault: true
+  scopeClustered: true
+
+capabilities:
+  configurationScan: enable
+  continuousScan: enable
+  nodeScan: enable
+  vulnerabilityScan: enable
+  relevancy: enable
+  runtimeObservability: enable
+  runtimeDetection: enable
+  malwareDetection: enable
+  networkPolicyService: enable
+  seccompProfileService: enable
+  prometheusExporter: enable
+
+nodeAgent:
+  config:
+    alertManagerExporterUrls:
+      - http://alertmanager-prometheus-stack-kube-prom-alertmanager-0.observability.svc.cluster.local:9093
+      - http://alertmanager-prometheus-stack-kube-prom-alertmanager-1.observability.svc.cluster.local:9093
+    prometheusExporter: enable
+  serviceMonitor:
+    enabled: enable
+  resources:
+    requests:
+      cpu: 100m
+      memory: 180Mi
+    limits:
+      cpu: 500m
+      memory: 1400Mi
+
+configurations:
+  persistence: enable
+
+persistence:
+  storageClass: smb-shared
+
+prometheusExporter:
+  serviceMonitor:
+    enabled: true
+
+grypeOfflineDB:
+  enabled: true
+
+kubescape:
+  resources:
+    requests:
+      cpu: 250m
+      memory: 400Mi
+    limits:
+      cpu: 600m
+      memory: 1Gi
+
+operator:
+  resources:
+    requests:
+      cpu: 50m
+      memory: 100Mi
+    limits:
+      cpu: 300m
+      memory: 300Mi
+
+kubevuln:
+  resources:
+    requests:
+      cpu: 300m
+      memory: 1000Mi
+      ephemeral-storage: 5Gi
+    limits:
+      cpu: 1500m
+      memory: 5000Mi
+      ephemeral-storage: 10Gi
+
+storage:
+  resources:
+    requests:
+      cpu: 100m
+      memory: 400Mi
+    limits:
+      cpu: 1500m
+      memory: 1500Mi
+
+synchronizer:
+  resources:
+    requests:
+      cpu: 100m
+      memory: 250Mi
+    limits:
+      cpu: 200m
+      memory: 500Mi
